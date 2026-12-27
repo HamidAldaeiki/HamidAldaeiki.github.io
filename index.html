@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Abdulhamid Mahmoud Aldaeiki — PhD student in Artificial Intelligence, focused on AI models, natural language processing, machine learning, and deep learning. CV, research, and projects.">
+<link rel="icon" href="data:,">
+<title>Abdulhamid Aldaeiki — CV &amp; Research</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f7; --surface:#ffffff; --surface2:#eceef2; --ink:#14181f; --muted:#5b6472;
+  --line:#dde1e8; --accent:#0f4c5c; --accent2:#b98a2f; --accent-soft:#e3edf0;
+  --hero-bg:#10151d; --hero-ink:#f2f4f7; --hero-muted:#a9b3c2; --hero-line:#2a3342;
+  --shadow:0 18px 45px rgba(16,21,29,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0d1117; --surface:#151b24; --surface2:#1c2430; --ink:#eef1f6; --muted:#9aa6b5;
+    --line:#28313f; --accent:#5fb3c9; --accent2:#d4a94e; --accent-soft:#17303a;
+    --hero-bg:#0a0e14; --shadow:0 18px 45px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+html,body{overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.75;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit}
+.en{font-family:"Newsreader",Georgia,serif;direction:ltr;unicode-bidi:isolate}
+.mono{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:isolate}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 20px}
+button{min-height:40px;font-family:inherit;cursor:pointer}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:18px;min-height:60px}
+.brand{font-weight:700;font-size:1.02rem;text-decoration:none;white-space:nowrap}
+.brand small{display:block;font-size:.68rem;color:var(--muted);font-weight:500;line-height:1.2}
+.nav-links{display:flex;gap:2px;margin-inline-start:auto;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.92rem;font-weight:500;padding:8px 11px;border-radius:8px;min-height:36px;display:inline-flex;align-items:center}
+.nav-links a:hover,.nav-links a.active{color:var(--ink);background:var(--surface2)}
+@media(max-width:760px){.nav-links{display:none}.brand small{display:none}}
+
+/* hero */
+.hero{background:var(--hero-bg);color:var(--hero-ink);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(700px 380px at 12% -10%,rgba(95,179,201,.20),transparent 60%),
+  radial-gradient(600px 340px at 95% 110%,rgba(185,138,47,.16),transparent 60%)}
+.hero-in{position:relative;padding-top:64px}
+.hero-grid>*{min-width:0}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center}
+@media(max-width:760px){.hero-grid{grid-template-columns:1fr}.hero-in{padding-top:42px}}
+.kicker{color:var(--accent2);font-weight:600;font-size:.92rem;margin:0 0 10px}
+h1{overflow-wrap:break-word;font-size:clamp(1.9rem,5.5vw,3.4rem);line-height:1.25;margin:0;font-weight:700}
+.hero .en-name{text-align:right;font-size:clamp(1.15rem,2.6vw,1.6rem);color:var(--hero-muted);margin:6px 0 0;font-style:italic}
+.hero .role{font-size:clamp(1.02rem,2.4vw,1.22rem);margin:18px 0 0;max-width:620px}
+.hero .meta{color:var(--hero-muted);margin:10px 0 0;font-size:.97rem}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;font-size:.95rem;
+  padding:10px 18px;border-radius:10px;border:1px solid var(--hero-line);color:var(--hero-ink);min-height:44px;background:rgba(255,255,255,.04)}
+.btn:hover{border-color:var(--accent2)}
+.btn.primary{background:var(--accent2);border-color:var(--accent2);color:#171106}
+.btn svg{width:17px;height:17px;flex:none}
+.portrait{position:relative;justify-self:center}
+.portrait img{width:212px;height:212px;object-fit:cover;border-radius:50%;display:block;border:3px solid rgba(255,255,255,.16)}
+.portrait::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(212,169,78,.55)}
+@media(max-width:760px){.portrait{order:-1}.portrait img{width:132px;height:132px}}
+.stats{position:relative;display:grid;grid-template-columns:repeat(2,1fr);border-top:1px solid var(--hero-line);margin-top:52px}
+.stat{padding:20px 14px;text-align:center}
+.stat+.stat{border-inline-start:1px solid var(--hero-line)}
+.stat b{display:block;font-size:1.9rem;line-height:1.2;color:#fff;font-family:"Newsreader",serif}
+.stat span{color:var(--hero-muted);font-size:.9rem}
+
+/* current research — prominent panel directly under the research count */
+.current-research{position:relative;margin:26px 0 48px;padding:30px 32px;border:1px solid rgba(212,169,78,.5);
+  border-radius:20px;background:rgba(255,255,255,.045);box-shadow:0 22px 50px rgba(0,0,0,.28)}
+@media(max-width:640px){.current-research{padding:24px 20px;margin-bottom:40px}}
+.cr-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.cr-badge{display:inline-flex;align-items:center;gap:9px;background:var(--accent2);color:#171106;
+  font-weight:700;font-size:.86rem;border-radius:999px;padding:6px 16px;letter-spacing:.02em}
+.cr-dot{width:8px;height:8px;border-radius:50%;background:#171106;animation:cr-pulse 2s ease-in-out infinite}
+@keyframes cr-pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.cr-scope{color:var(--hero-muted);font-size:.9rem;font-weight:500}
+.current-research h2{margin:0;font-size:clamp(1.45rem,3.4vw,2.15rem);line-height:1.4;font-weight:700;max-width:860px}
+.current-research p{margin:14px 0 0;color:var(--hero-muted);font-size:1.02rem;line-height:1.85;max-width:880px}
+.cr-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.cr-tags span{border:1px solid var(--hero-line);background:rgba(255,255,255,.05);color:var(--hero-ink);
+  border-radius:999px;padding:5px 15px;font-size:.88rem;font-weight:600}
+
+/* sections */
+section{padding:64px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:26px}
+.sec-head .no{font-family:"IBM Plex Mono",monospace;color:var(--accent2);font-size:.9rem;direction:ltr}
+.sec-head h2{margin:0;font-size:clamp(1.5rem,3.4vw,2rem);line-height:1.35}
+.sec-head .en-sub{color:var(--muted);font-style:italic;font-size:1rem}
+.sec-head::after{content:"";flex:1;height:1px;background:var(--line);align-self:center}
+.lead{font-size:1.08rem;max-width:820px;margin:0}
+.about-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:start}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+.fact-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+.fact-card dl{margin:0;display:grid;gap:13px}
+.fact-card div{display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed var(--line);padding-bottom:11px}
+.fact-card div:last-child{border:none;padding:0}
+.fact-card dt{color:var(--muted);font-size:.9rem;flex:none}
+.fact-card dd{margin:0;font-weight:600;text-align:end;font-size:.95rem}
+.focus{margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.focus h3{margin:0 0 6px;font-size:1.05rem}
+.focus h3 .en{color:var(--muted);font-style:italic;font-weight:500;font-size:.95rem}
+.focus p{margin:0;color:var(--muted);font-size:.96rem;max-width:640px}
+.interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tag{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:5px 14px;font-size:.88rem;font-weight:600}
+
+/* featured research */
+.feature{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+.feature-top{padding:32px 32px 0}
+@media(max-width:640px){.feature-top{padding:24px 20px 0}}
+.badge{display:inline-block;background:var(--accent2);color:#171106;font-weight:700;font-size:.8rem;border-radius:999px;padding:3px 13px}
+.feature h3{font-size:clamp(1.35rem,3vw,1.85rem);line-height:1.45;margin:14px 0 6px;text-align:left}
+.authors{color:var(--muted);margin:0;font-size:.95rem}
+.feature-body{display:grid;grid-template-columns:1.25fr 1fr;gap:30px;padding:22px 32px 32px}
+@media(max-width:860px){.feature-body{grid-template-columns:1fr;padding:20px}}
+.feature-body p{margin:0 0 14px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.metric{background:var(--surface2);border-radius:14px;padding:16px;text-align:center}
+.metric b{display:block;font-family:"Newsreader",serif;font-size:1.85rem;line-height:1.15;color:var(--accent)}
+.metric span{font-size:.84rem;color:var(--muted)}
+.chart{grid-column:1/-1;background:var(--surface2);border-radius:14px;padding:18px}
+.chart h4{margin:0 0 14px;font-size:.95rem}
+.bar-row{display:grid;grid-template-columns:118px 1fr 52px;align-items:center;gap:10px;margin-bottom:10px;font-size:.87rem}
+.bar-track{height:14px;background:var(--line);border-radius:7px;overflow:hidden;direction:ltr}
+.bar-fill{height:100%;border-radius:7px;background:var(--accent);width:0;transition:width 1s ease}
+.bar-fill.gold{background:var(--accent2)}
+.bar-val{font-family:"IBM Plex Mono",monospace;direction:ltr;text-align:left;font-weight:500}
+.chart-note{color:var(--muted);font-size:.83rem;margin:8px 0 0}
+
+/* publications */
+.pub{display:grid;grid-template-columns:64px 1fr auto;gap:18px;background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:24px;margin-bottom:14px;align-items:start}
+@media(max-width:640px){.pub{grid-template-columns:1fr;gap:8px}}
+.pub .yr{font-family:"Newsreader",serif;font-size:1.5rem;color:var(--accent2);font-weight:600;line-height:1.2}
+.pub h3{margin:0 0 6px;font-size:1.12rem;line-height:1.5;text-align:left}
+.pub p{margin:0;color:var(--muted);font-size:.94rem}
+.pub .kind{justify-self:start;font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.pdf-btn{display:inline-flex;align-items:center;gap:8px;margin-top:14px;text-decoration:none;font-weight:600;font-size:.92rem;
+  padding:9px 16px;border-radius:10px;border:1px solid var(--accent);color:var(--accent);background:var(--accent-soft);min-height:42px}
+.pdf-btn:hover{background:var(--accent);color:#fff}
+@media(prefers-color-scheme:dark){.pdf-btn:hover{color:#08131a}}
+.pdf-btn svg{width:16px;height:16px;flex:none}
+
+/* projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;
+  padding:7px 18px;font-weight:600;font-size:.92rem}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(prefers-color-scheme:dark){.filters button[aria-pressed="true"]{color:#08131a}}
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:960px){.projects{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.projects{grid-template-columns:1fr}}
+.project{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.project[hidden]{display:none}
+.project .cat{font-size:.8rem;font-weight:700;color:var(--accent2)}
+.project h3{margin:0;font-size:1.06rem;line-height:1.55}
+.project p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+.project .tools{display:flex;flex-wrap:wrap;gap:6px}
+.project .tools span{font-family:"IBM Plex Mono",monospace;font-size:.74rem;background:var(--surface2);border-radius:6px;padding:2px 8px;direction:ltr}
+
+/* skills / education */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.two-col{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{margin:0 0 16px;font-size:1.1rem}
+.skill-group{margin-bottom:18px}
+.skill-group:last-child{margin:0}
+.skill-group h4{margin:0 0 9px;font-size:.9rem;color:var(--muted);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 13px;font-size:.89rem;font-weight:500;background:var(--bg)}
+.lang-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.lang-row:last-child{border:none}
+.lang-dots{display:flex;gap:4px;direction:ltr}
+.lang-dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.lang-dots i.on{background:var(--accent2)}
+.course{padding:10px 0;border-bottom:1px dashed var(--line);text-align:left}
+.course:last-child{border:none}
+.course .en{font-size:1rem;font-weight:600}
+.course small{display:block;color:var(--muted);font-size:.85rem;text-align:right}
+.timeline{position:relative;padding-inline-start:26px}
+.timeline::before{content:"";position:absolute;inset-inline-start:7px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.edu{position:relative;padding-bottom:28px}
+.edu:last-child{padding:0}
+.edu::before{content:"";position:absolute;inset-inline-start:-26px;top:9px;width:12px;height:12px;border-radius:50%;
+  background:var(--accent2);border:3px solid var(--bg)}
+.edu .deg{font-weight:700;font-size:1.08rem;margin:0}
+.edu .deg-en{color:var(--muted);font-style:italic;margin:2px 0 0;text-align:left}
+.edu .inst{color:var(--accent);font-weight:600;margin:4px 0 0}
+
+/* contact */
+.contact{background:var(--hero-bg);color:var(--hero-ink);border-radius:22px;padding:42px 34px;margin:64px 0 0;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(560px 300px at 90% -20%,rgba(185,138,47,.20),transparent 60%)}
+.contact>*{position:relative}
+.contact h2{margin:0 0 8px;font-size:clamp(1.5rem,3.4vw,2.1rem)}
+.contact p{color:var(--hero-muted);margin:0 0 24px;max-width:560px}
+.contact-links{display:flex;gap:10px;flex-wrap:wrap}
+.copy-note{color:var(--accent2);font-size:.9rem;min-height:1.6em;margin:14px 0 0}
+
+/* academic & professional profiles */
+.profile-row{margin-top:20px}
+.profile-label{display:flex;align-items:center;gap:12px;color:var(--hero-muted);font-size:.86rem;font-weight:600;margin:0 0 10px}
+.profile-label::after{content:"";flex:1;height:1px;background:var(--hero-line)}
+.profile-links{display:flex;flex-wrap:wrap;gap:8px}
+.profile-link{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:.9rem;
+  padding:7px 14px 7px 8px;border-radius:999px;border:1px solid var(--hero-line);color:var(--hero-ink);
+  background:rgba(255,255,255,.04);min-height:42px}
+[dir="rtl"] .profile-link{padding:7px 8px 7px 14px}
+.profile-link:hover{border-color:var(--accent2);background:rgba(212,169,78,.08)}
+.profile-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;border-radius:50%;
+  width:27px;height:27px;border:1px solid rgba(212,169,78,.65);background:rgba(212,169,78,.12);
+  color:#e3bc63;font-family:"IBM Plex Mono",monospace;font-size:.72rem;font-weight:500;direction:ltr}
+.profile-icon svg{width:15px;height:15px}
+.contact-profiles{margin-top:8px}
+.profile-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+@media(max-width:980px){.profile-cards{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:640px){.profile-cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.profile-cards{grid-template-columns:1fr}}
+.profile-card{display:flex;align-items:center;gap:12px;text-decoration:none;padding:14px 16px;border-radius:14px;
+  border:1px solid var(--hero-line);background:rgba(255,255,255,.04);color:var(--hero-ink);min-height:68px}
+.profile-card:hover{border-color:var(--accent2);background:rgba(212,169,78,.08)}
+.profile-card .profile-icon{width:38px;height:38px;font-size:.82rem}
+.profile-card .profile-icon svg{width:19px;height:19px}
+.profile-card strong{display:block;line-height:1.35;font-size:.97rem}
+.profile-card small{display:block;color:var(--hero-muted);font-size:.8rem;line-height:1.5;margin-top:2px}
+.profile-card .mono{font-size:.76rem}
+footer{padding:34px 0 44px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.reveal{opacity:1}
+
+/* language toggle */
+.lang-toggle{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);margin-inline-start:14px;flex:none}
+.lang-toggle button{border:none;background:transparent;color:var(--muted);font-weight:700;font-size:.85rem;
+  padding:5px 14px;border-radius:999px;min-height:34px;line-height:1.2}
+.lang-toggle button[aria-pressed="true"]{background:var(--accent);color:#fff}
+@media(prefers-color-scheme:dark){.lang-toggle button[aria-pressed="true"]{color:#08131a}}
+@media(max-width:760px){.lang-toggle{margin-inline-start:auto}}
+/* English mode: hide duplicated English subtitles, fix alignments */
+html[lang="en"] .en-sub,html[lang="en"] .brand small,html[lang="en"] .hero .en-name,
+html[lang="en"] .deg-en,html[lang="en"] .course small,html[lang="en"] .focus h3 .en{display:none}
+html[lang="en"] body{line-height:1.65}
+html[lang="en"] .bar-val{text-align:right}
+@media print{nav,.filters,.hero-actions,.contact-links{display:none}body{background:#fff}section{padding-top:28px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="التنقل الرئيسي">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top">عبدالحميد الدعيكي<small class="en">Abdulhamid Aldaeiki</small></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">نبذة</a><a href="#research">الأبحاث</a><a href="#publications">المنشورات</a>
+      <a href="#projects">المشاريع</a><a href="#skills">المهارات</a><a href="#education">التعليم</a><a href="#contact">تواصل</a>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="لغة الموقع / Site language">
+      <button type="button" id="langAr" aria-pressed="false">AR</button>
+      <button type="button" id="langEn" aria-pressed="true">EN</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">طالب دكتوراه في الذكاء الاصطناعي</p>
+        <h1>عبدالحميد محمود الدعيكي</h1>
+        <p class="en-name en">Abdulhamid Mahmoud Aldaeiki</p>
+        <p class="role">متحصل على الماجستير في الهندسة الإلكترونية والكمبيوتر، وطالب دكتوراه في الذكاء الاصطناعي. يتركز اهتمامي البحثي والمهني على نماذج الذكاء الاصطناعي بصفة عامة — تطويرها وتقييمها وتفسيرها وتوظيفها في تطبيقات عملية — مع اهتمام خاص بمعالجة اللغة الطبيعية ونماذج التعلم الآلي والتعلم العميق.</p>
+        <p class="meta">بني وليد، ليبيا &nbsp;·&nbsp; <span class="en">M.Sc. Electronic and Computer Engineering</span></p>
+        <div class="hero-actions">
+          <a class="btn primary" href="mailto:hamidaldaeiki@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            راسلني بالبريد</a>
+          <a class="btn" href="https://github.com/HamidAldaeiki" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg>
+            <span class="en">GitHub</span></a>
+          <a class="btn" href="https://www.kaggle.com/hamidaldaiki" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 3v18M20 3l-8.5 8L20 21M12 11.5 8 7"/></svg>
+            <span class="en">Kaggle</span></a>
+        </div>
+        <div class="profile-row">
+          <p class="profile-label">الملفات الأكاديمية والمهنية</p>
+          <div class="profile-links">
+            <a class="profile-link" href="https://scholar.google.com/citations?user=uoK4PGkAAAAJ" target="_blank" rel="noopener noreferrer">
+              <span class="profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span>
+              <span class="en">Google Scholar</span></a>
+            <a class="profile-link" href="https://www.researchgate.net/profile/Abdulhamid-Aldaeiki" target="_blank" rel="noopener noreferrer">
+              <span class="profile-icon" aria-hidden="true">RG</span>
+              <span class="en">ResearchGate</span></a>
+            <a class="profile-link" href="https://independent.academia.edu/ABDULHAMIDALDAEIKI" target="_blank" rel="noopener noreferrer">
+              <span class="profile-icon" aria-hidden="true">A</span>
+              <span class="en">Academia</span></a>
+            <a class="profile-link" href="https://orcid.org/0009-0001-3119-9660" target="_blank" rel="noopener noreferrer">
+              <span class="profile-icon" aria-hidden="true">iD</span>
+              <span class="en">ORCID</span></a>
+            <a class="profile-link" href="https://linkedin.com/in/abdulhamid-aldaeiki" target="_blank" rel="noopener noreferrer">
+              <span class="profile-icon" aria-hidden="true">in</span>
+              <span class="en">LinkedIn</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="data:image/jpeg;base64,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" alt="صورة عبدالحميد محمود الدعيكي" width="212" height="212">
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>أعمال بحثية</span></div>
+      <div class="stat"><b>6</b><span>مشاريع تطبيقية</span></div>
+    </div>
+    <div class="current-research">
+      <div class="cr-head">
+        <span class="cr-badge"><span class="cr-dot" aria-hidden="true"></span>العمل البحثي الحالي</span>
+        <span class="cr-scope">ليبيا · شبكات عصبية ذكية · دعم القرار</span>
+      </div>
+      <h2>أنظمة ذكية لتحليل الأحداث في ليبيا والتنبؤ بتأثيراتها الاقتصادية</h2>
+      <p>أطوّر أنظمة تحليل ذكية تعتمد على شبكات عصبية متقدمة لرصد الأحداث السياسية والعسكرية والاقتصادية في ليبيا وربطها ببعضها، بهدف اكتشاف الأنماط الخفية، والتنبؤ بالتأثيرات الاقتصادية، واستشراف المخاطر قبل وقوعها، وتقديم رؤى قابلة للتنفيذ تدعم صناعة القرار.</p>
+      <div class="cr-tags">
+        <span>أحداث سياسية وعسكرية واقتصادية</span>
+        <span>شبكات عصبية متقدمة</span>
+        <span>اكتشاف الأنماط الخفية</span>
+        <span>التنبؤ بالتأثيرات الاقتصادية</span>
+        <span>استشراف المخاطر ودعم القرار</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="about" class="reveal">
+    <div class="sec-head"><span class="no">01</span><h2>نبذة عني</h2><span class="en-sub en">About</span></div>
+    <div class="about-grid">
+      <div>
+        <p class="lead">متحصل على الماجستير في الهندسة الإلكترونية والكمبيوتر، وطالب دكتوراه في الذكاء الاصطناعي، ومقيم في بني وليد، ليبيا.</p>
+        <p>يتمحور تركيزي حول نماذج الذكاء الاصطناعي بوصفها منظومة متكاملة: من تصميم النموذج واختيار بنيته، إلى تدريبه وتقييم أدائه وتفسير مخرجاته وقياس موثوقيته، وصولًا إلى توظيفه في حلول عملية قابلة للاستخدام. وتشغل معالجة اللغة الطبيعية موقعًا محوريًا في هذا الاهتمام، إلى جانب نماذج التعلم الآلي والتعلم العميق بمختلف بناها ومهامها — فالأبحاث والمشاريع المعروضة هنا تطبيقات لهذا التركيز، لا حدوده.</p>
+        <p>إلى جانب البحث، أطوّر الأنظمة وأديرها، وأعمل على تحليل البيانات وبناء حلول برمجية عملية بـ Python وJava.</p>
+        <div class="focus">
+          <h3>محاور التركيز <span class="en">Research Focus</span></h3>
+          <p>اهتمام واسع بمنهجيات بناء النماذج وفهمها وتحسينها وتطبيقها، لا بموضوع تطبيقي واحد.</p>
+          <div class="interests" aria-label="محاور التركيز البحثي والمهني">
+            <span class="tag">نماذج الذكاء الاصطناعي</span>
+            <span class="tag">معالجة اللغة الطبيعية <span class="en">(NLP)</span></span>
+            <span class="tag">التعلم الآلي</span><span class="tag">التعلم العميق</span>
+            <span class="tag">تطوير النماذج وتدريبها</span><span class="tag">تقييم الأداء والموثوقية</span>
+            <span class="tag">تفسير النماذج</span><span class="tag">تطبيقات الذكاء الاصطناعي</span>
+          </div>
+        </div>
+      </div>
+      <aside class="fact-card" aria-label="بيانات أساسية">
+        <dl>
+          <div><dt>الاسم</dt><dd>عبدالحميد محمود الدعيكي</dd></div>
+          <div><dt>الموقع</dt><dd>بني وليد، ليبيا</dd></div>
+          <div><dt>أعلى مؤهل</dt><dd>ماجستير في الهندسة الإلكترونية والكمبيوتر</dd></div>
+          <div><dt>الدكتوراه</dt><dd>طالب دكتوراه في الذكاء الاصطناعي</dd></div>
+          <div><dt>التخصص</dt><dd>الهندسة الإلكترونية والكمبيوتر</dd></div>
+          <div><dt>التركيز</dt><dd>نماذج الذكاء الاصطناعي ومعالجة اللغة الطبيعية</dd></div>
+          <div><dt>اللغات</dt><dd>العربية · الإنجليزية</dd></div>
+          <div><dt>البريد</dt><dd class="mono" style="font-size:.86rem">hamidaldaeiki@gmail.com</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section id="research" class="reveal">
+    <div class="sec-head"><span class="no">02</span><h2>بحث مميز</h2><span class="en-sub en">Featured Research</span></div>
+    <article class="feature">
+      <div class="feature-top">
+        <span class="badge">أحدث أعمالي البحثية</span>
+        <h3 class="en">Stable Core Features for Interpretable Transaction Fraud Detection: A SHAP Stability Analysis</h3>
+        <p class="authors">بالتعاون مع: <span class="en">Hytham F. Dhaw, Khalid M. A. Ajbarh, Husayn Abu Shawfah Jubran, Osama Almabrouk Alhashi</span></p>
+      </div>
+      <div class="feature-body">
+        <div>
+          <p>في أنظمة كشف الاحتيال، لا يكفي أن يكون النموذج دقيقًا؛ يجب أن تكون تفسيراته مستقرة وموثوقة. يدرس هذا العمل استقرار تفسيرات SHAP عبر بذور عشوائية متعددة، باستخدام نموذج XGBoost على بيانات IEEE-CIS Fraud Detection.</p>
+          <p>من بين <strong>419 متغيرًا</strong>، حدّدنا <strong>نواة مستقرة من 18 خاصية فقط</strong> ظلّت في صدارة الأهمية عبر خمس بذور مختلفة، وكانت ترتيبات SHAP المجمّعة شبه متطابقة بين التشغيلات — ما يعني أن تفسير النموذج لا يتغيّر بتغيّر البذرة.</p>
+          <p>والأهم عمليًا: نموذج النواة المصغّر حقق دقة متوسطة (Average Precision) قدرها <strong>0.669</strong> على بيانات اختبار محجوبة، مقابل <strong>0.736</strong> للنموذج الكامل — أي الاحتفاظ بمعظم القدرة التنبؤية بجزء صغير من الخصائص، مع تفسير أبسط وأكثر قابلية للتدقيق.</p>
+        </div>
+        <div class="metrics">
+          <div class="metric"><b>419</b><span>متغيرًا في البيانات الأصلية</span></div>
+          <div class="metric"><b>18</b><span>خاصية في النواة المستقرة</span></div>
+          <div class="metric"><b>5</b><span>بذور عشوائية للتحقق من الاستقرار</span></div>
+          <div class="metric"><b>XGBoost</b><span>النموذج + تحليل SHAP</span></div>
+          <div class="chart">
+            <h4>الدقة المتوسطة على بيانات الاختبار (Average Precision)</h4>
+            <div class="bar-row"><span>النموذج الكامل</span>
+              <div class="bar-track"><div class="bar-fill" data-w="73.6"></div></div><span class="bar-val">0.736</span></div>
+            <div class="bar-row"><span>نموذج النواة (18)</span>
+              <div class="bar-track"><div class="bar-fill gold" data-w="66.9"></div></div><span class="bar-val">0.669</span></div>
+            <p class="chart-note">بيانات IEEE-CIS Fraud Detection — تقييم على مجموعة اختبار محجوبة (held-out).</p>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section id="publications" class="reveal">
+    <div class="sec-head"><span class="no">03</span><h2>الأبحاث والمنشورات</h2><span class="en-sub en">Publications &amp; Research</span></div>
+
+    <article class="pub">
+      <div class="yr">—</div>
+      <div>
+        <h3 class="en">Stable Core Features for Interpretable Transaction Fraud Detection: A SHAP Stability Analysis</h3>
+        <p>مع <span class="en">Hytham F. Dhaw, Khalid M. A. Ajbarh, Husayn Abu Shawfah Jubran, Osama Almabrouk Alhashi</span> — استقرار تفسيرات SHAP ونواة خصائص مستقرة (18 من 419) في كشف احتيال المعاملات بنموذج XGBoost على بيانات IEEE-CIS.</p>
+        <a class="pdf-btn" href="research/01-stable-core-features-shap.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+          قراءة / تحميل البحث <span class="en">PDF</span></a>
+      </div>
+      <span class="kind">عمل بحثي</span>
+    </article>
+
+    <article class="pub">
+      <div class="yr">2023</div>
+      <div>
+        <h3 class="en">Analyzing Amazon Customer Sentiments using Recurrent Neural Network Architecture</h3>
+        <p>تحليل مشاعر عملاء أمازون باستخدام بنية الشبكات العصبية المتكررة (RNN) لتصنيف آراء العملاء وفهم اتجاهاتهم.</p>
+        <a class="pdf-btn" href="research/03-amazon-sentiments-rnn.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+          قراءة / تحميل البحث <span class="en">PDF</span></a>
+      </div>
+      <span class="kind">بحث</span>
+    </article>
+
+    <article class="pub">
+      <div class="yr">2023</div>
+      <div>
+        <h3 class="en">Customer Sentiments Analysis Based on Web Scraping and NLP Techniques</h3>
+        <p>جمع آراء العملاء من الويب بتقنيات Web Scraping وتحليل مشاعرها بأدوات معالجة اللغة الطبيعية (NLP).</p>
+        <a class="pdf-btn" href="research/02-customer-sentiments-analysis.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+          قراءة / تحميل البحث <span class="en">PDF</span></a>
+      </div>
+      <span class="kind">بحث</span>
+    </article>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="sec-head"><span class="no">04</span><h2>المشاريع</h2><span class="en-sub en">Projects</span></div>
+    <div class="filters" role="group" aria-label="تصفية المشاريع">
+      <button type="button" data-filter="all" aria-pressed="true">الكل</button>
+      <button type="button" data-filter="vision" aria-pressed="false">رؤية حاسوبية</button>
+      <button type="button" data-filter="ml" aria-pressed="false">تعلّم آلة</button>
+      <button type="button" data-filter="nlp" aria-pressed="false">لغة ومشاعر</button>
+      <button type="button" data-filter="security" aria-pressed="false">أمن واختبار</button>
+    </div>
+    <div class="projects" id="projectGrid">
+      <article class="project" data-cat="vision">
+        <span class="cat">رؤية حاسوبية · طبية</span>
+        <h3>الكشف عن الآفات الجلدية بنماذج YOLO</h3>
+        <p>كشف وتصنيف الآفات الجلدية في الصور الطبية باستخدام أجيال متعاقبة من نماذج YOLOv3 وYOLOv5 وYOLOv8 ومقارنة أدائها.</p>
+        <div class="tools"><span>YOLOv3</span><span>YOLOv5</span><span>YOLOv8</span><span>Python</span></div>
+      </article>
+      <article class="project" data-cat="ml">
+        <span class="cat">تعلّم آلة · مالية</span>
+        <h3>نظام كشف الاحتيال بتعلّم الآلة</h3>
+        <p>نظام لاكتشاف المعاملات الاحتيالية بنماذج تعلّم آلة، مع التركيز على قابلية التفسير واستقرار الخصائص المؤثرة.</p>
+        <div class="tools"><span>XGBoost</span><span>SHAP</span><span>Python</span></div>
+      </article>
+      <article class="project" data-cat="ml nlp">
+        <span class="cat">تحليل بيانات · تجارة إلكترونية</span>
+        <h3>تحليلات التجارة الإلكترونية لأمازون</h3>
+        <p>تحليل بيانات منتجات وعملاء أمازون بالتجميع (Clustering) وتحليل المشاعر والنمذجة التنبؤية لاستخراج أنماط الشراء والرضا.</p>
+        <div class="tools"><span>Clustering</span><span>Sentiment</span><span>Predictive Modeling</span></div>
+      </article>
+      <article class="project" data-cat="ml">
+        <span class="cat">تعلّم آلة · صحة</span>
+        <h3>التنبؤ بالسكتة الدماغية</h3>
+        <p>نموذج تعلّم آلة للتنبؤ باحتمالية الإصابة بالسكتة الدماغية اعتمادًا على بيانات ومؤشرات صحية.</p>
+        <div class="tools"><span>Machine Learning</span><span>Python</span><span>Data Analysis</span></div>
+      </article>
+      <article class="project" data-cat="nlp">
+        <span class="cat">معالجة لغة · شبكات عصبية</span>
+        <h3>تحليل مشاعر أمازون بالشبكات المتكررة</h3>
+        <p>تصنيف مشاعر مراجعات عملاء أمازون باستخدام بنية الشبكات العصبية المتكررة RNN.</p>
+        <div class="tools"><span>RNN</span><span>NLP</span><span>Python</span></div>
+      </article>
+      <article class="project" data-cat="security">
+        <span class="cat">أمن · اختبار</span>
+        <h3>اختبار أمان رموز استرداد فيسبوك</h3>
+        <p>اختبار أمان آلية رموز الاسترداد (Recovery Codes) في فيسبوك وتقييم متانتها، منفّذ بلغة Java.</p>
+        <div class="tools"><span>Java</span><span>Security Testing</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="sec-head"><span class="no">05</span><h2>المهارات والدورات</h2><span class="en-sub en">Skills &amp; Courses</span></div>
+    <div class="two-col">
+      <div class="card">
+        <h3>المهارات التقنية</h3>
+        <div class="skill-group"><h4>البرمجة والذكاء الاصطناعي</h4>
+          <div class="chips"><span class="en">Python</span><span class="en">Java</span><span>تعلّم الآلة</span><span>تحليل البيانات</span></div></div>
+        <div class="skill-group"><h4>الأسس النظرية</h4>
+          <div class="chips"><span>الخوارزميات وهياكل البيانات</span><span>المنطق الرياضي</span></div></div>
+        <div class="skill-group"><h4>الأنظمة والتشغيل</h4>
+          <div class="chips"><span class="en">Linux</span><span class="en">Windows</span><span>تطوير الأنظمة وإدارتها</span><span>استكشاف الأخطاء وتصحيحها</span></div></div>
+        <div class="skill-group"><h4>المنصات والأدوات</h4>
+          <div class="chips"><span class="en">AWS</span><span class="en">Google Colab</span><span class="en">Kaggle</span><span class="en">GitHub</span></div></div>
+        <h3 style="margin-top:26px">اللغات</h3>
+        <div class="chips"><span>العربية</span><span>الإنجليزية</span></div>
+      </div>
+      <div class="card">
+        <h3>دورات متخصصة</h3>
+        <div class="course"><span class="en">Artificial Intelligence with Python</span><small>الذكاء الاصطناعي باستخدام بايثون</small></div>
+        <div class="course"><span class="en">Programming with Java</span><small>البرمجة بلغة جافا</small></div>
+        <div class="course"><span class="en">Mathematical Thinking in Computer Science</span><small>التفكير الرياضي في علوم الحاسوب</small></div>
+        <div class="course"><span class="en">Computer Science</span><small>علوم الحاسوب</small></div>
+        <div class="course"><span class="en">Operating Systems</span><small>أنظمة التشغيل</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="reveal">
+    <div class="sec-head"><span class="no">06</span><h2>التعليم</h2><span class="en-sub en">Education</span></div>
+    <div class="card">
+      <div class="timeline">
+        <div class="edu">
+          <p class="deg">ماجستير في الهندسة الإلكترونية والكمبيوتر</p>
+          <p class="deg-en en">M.Sc. in Electronic and Computer Engineering</p>
+          <p class="inst">كلية التقنية الإلكترونية — بني وليد</p>
+        </div>
+        <div class="edu">
+          <p class="deg">بكالوريوس علوم الحاسوب</p>
+          <p class="deg-en en">Bachelor of Computer Science</p>
+          <p class="inst">جامعة بني وليد</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:8px" class="reveal">
+    <div class="contact">
+      <h2>لنبنِ شيئًا ذا قيمة معًا</h2>
+      <p>أرحّب بالتعاون البحثي، ومشاريع نماذج الذكاء الاصطناعي ومعالجة اللغة الطبيعية والتعلم الآلي والتعلم العميق، وتطوير الأنظمة. أسرع طريقة للوصول إليّ هي البريد الإلكتروني.</p>
+      <div class="contact-links">
+        <a class="btn primary" href="mailto:hamidaldaeiki@gmail.com">hamidaldaeiki@gmail.com</a>
+        <button class="btn" type="button" id="copyEmail">نسخ البريد</button>
+        <a class="btn" href="https://github.com/HamidAldaeiki" target="_blank" rel="noopener"><span class="en">GitHub</span></a>
+        <a class="btn" href="https://www.kaggle.com/hamidaldaiki" target="_blank" rel="noopener"><span class="en">Kaggle</span></a>
+      </div>
+      <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
+      <div class="contact-profiles">
+        <p class="profile-label">الملفات الأكاديمية والمهنية</p>
+        <div class="profile-cards">
+          <a class="profile-card" href="https://scholar.google.com/citations?user=uoK4PGkAAAAJ" target="_blank" rel="noopener noreferrer">
+            <span class="profile-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5"/><path d="M22 9v5"/></svg></span>
+            <span><strong class="en">Google Scholar</strong><small>المنشورات والاستشهادات</small></span></a>
+          <a class="profile-card" href="https://www.researchgate.net/profile/Abdulhamid-Aldaeiki" target="_blank" rel="noopener noreferrer">
+            <span class="profile-icon" aria-hidden="true">RG</span>
+            <span><strong class="en">ResearchGate</strong><small>الأوراق والشبكة البحثية</small></span></a>
+          <a class="profile-card" href="https://independent.academia.edu/ABDULHAMIDALDAEIKI" target="_blank" rel="noopener noreferrer">
+            <span class="profile-icon" aria-hidden="true">A</span>
+            <span><strong class="en">Academia</strong><small>الأوراق البحثية</small></span></a>
+          <a class="profile-card" href="https://orcid.org/0009-0001-3119-9660" target="_blank" rel="noopener noreferrer">
+            <span class="profile-icon" aria-hidden="true">iD</span>
+            <span><strong class="en">ORCID</strong><small>المعرّف البحثي<br><span class="mono">0009-0001-3119-9660</span></small></span></a>
+          <a class="profile-card" href="https://linkedin.com/in/abdulhamid-aldaeiki" target="_blank" rel="noopener noreferrer">
+            <span class="profile-icon" aria-hidden="true">in</span>
+            <span><strong class="en">LinkedIn</strong><small>الملف المهني</small></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>عبدالحميد محمود الدعيكي — بني وليد، ليبيا</span>
+    <span class="en">Abdulhamid Mahmoud Aldaeiki · Artificial Intelligence Models &amp; Natural Language Processing</span>
+  </footer>
+</main>
+
+<script>
+// ===== Language toggle (Arabic RTL / English LTR) =====
+var currentLang = 'en';
+var I18N = {
+  "عبدالحميد الدعيكي": "Abdulhamid Aldaeiki",
+  "نبذة": "About",
+  "الأبحاث": "Research",
+  "المنشورات": "Publications",
+  "المشاريع": "Projects",
+  "المهارات": "Skills",
+  "التعليم": "Education",
+  "تواصل": "Contact",
+  "طالب دكتوراه في الذكاء الاصطناعي": "PhD Student in Artificial Intelligence",
+  "عبدالحميد محمود الدعيكي": "Abdulhamid Mahmoud Aldaeiki",
+  "متحصل على الماجستير في الهندسة الإلكترونية والكمبيوتر، وطالب دكتوراه في الذكاء الاصطناعي. يتركز اهتمامي البحثي والمهني على نماذج الذكاء الاصطناعي بصفة عامة — تطويرها وتقييمها وتفسيرها وتوظيفها في تطبيقات عملية — مع اهتمام خاص بمعالجة اللغة الطبيعية ونماذج التعلم الآلي والتعلم العميق.": "I hold a master's degree in Electronic and Computer Engineering and am a PhD student in Artificial Intelligence. My research and professional focus is on AI models in general — developing, evaluating, interpreting, and applying them in practical solutions — with a particular interest in natural language processing and machine learning and deep learning models.",
+  "بني وليد، ليبيا ·": "Bani Walid, Libya ·",
+  "راسلني بالبريد": "Email Me",
+  "أعمال بحثية": "Research works",
+  "مشاريع تطبيقية": "Applied projects",
+  "العمل البحثي الحالي": "Current Research",
+  "ليبيا · شبكات عصبية ذكية · دعم القرار": "Libya · Intelligent Neural Networks · Decision Support",
+  "أنظمة ذكية لتحليل الأحداث في ليبيا والتنبؤ بتأثيراتها الاقتصادية": "Intelligent Systems for Analysing Events in Libya and Forecasting Their Economic Impact",
+  "أطوّر أنظمة تحليل ذكية تعتمد على شبكات عصبية متقدمة لرصد الأحداث السياسية والعسكرية والاقتصادية في ليبيا وربطها ببعضها، بهدف اكتشاف الأنماط الخفية، والتنبؤ بالتأثيرات الاقتصادية، واستشراف المخاطر قبل وقوعها، وتقديم رؤى قابلة للتنفيذ تدعم صناعة القرار.": "I am developing intelligent analysis systems powered by advanced neural networks that monitor political, military, and economic events across Libya and connect them — uncovering hidden patterns, forecasting economic impacts, anticipating risks before they materialise, and delivering actionable insight that supports decision-making.",
+  "أحداث سياسية وعسكرية واقتصادية": "Political, Military & Economic Events",
+  "شبكات عصبية متقدمة": "Advanced Neural Networks",
+  "اكتشاف الأنماط الخفية": "Hidden Pattern Discovery",
+  "التنبؤ بالتأثيرات الاقتصادية": "Economic Impact Forecasting",
+  "استشراف المخاطر ودعم القرار": "Risk Anticipation & Decision Support",
+  "نبذة عني": "About Me",
+  "متحصل على الماجستير في الهندسة الإلكترونية والكمبيوتر، وطالب دكتوراه في الذكاء الاصطناعي، ومقيم في بني وليد، ليبيا.": "I hold a master's degree in Electronic and Computer Engineering, am a PhD student in Artificial Intelligence, and am based in Bani Walid, Libya.",
+  "يتمحور تركيزي حول نماذج الذكاء الاصطناعي بوصفها منظومة متكاملة: من تصميم النموذج واختيار بنيته، إلى تدريبه وتقييم أدائه وتفسير مخرجاته وقياس موثوقيته، وصولًا إلى توظيفه في حلول عملية قابلة للاستخدام. وتشغل معالجة اللغة الطبيعية موقعًا محوريًا في هذا الاهتمام، إلى جانب نماذج التعلم الآلي والتعلم العميق بمختلف بناها ومهامها — فالأبحاث والمشاريع المعروضة هنا تطبيقات لهذا التركيز، لا حدوده.": "My focus centers on AI models as an integrated system: from model design and architecture selection, to training, performance evaluation, output interpretation, and reliability measurement, through to deploying them in practical, usable solutions. Natural language processing holds a central place in this interest, alongside machine learning and deep learning models across their architectures and tasks — the research and projects shown here are applications of this focus, not its limits.",
+  "إلى جانب البحث، أطوّر الأنظمة وأديرها، وأعمل على تحليل البيانات وبناء حلول برمجية عملية بـ Python وJava.": "Alongside research, I develop and administer systems, and work on data analysis and building practical software solutions with Python and Java.",
+  "محاور التركيز": "Research Focus",
+  "اهتمام واسع بمنهجيات بناء النماذج وفهمها وتحسينها وتطبيقها، لا بموضوع تطبيقي واحد.": "A broad interest in the methodologies of building, understanding, improving, and applying models — not in a single application domain.",
+  "نماذج الذكاء الاصطناعي": "AI Models",
+  "معالجة اللغة الطبيعية": "Natural Language Processing",
+  "التعلم الآلي": "Machine Learning",
+  "التعلم العميق": "Deep Learning",
+  "تطوير النماذج وتدريبها": "Model Development & Training",
+  "تقييم الأداء والموثوقية": "Performance & Reliability Evaluation",
+  "تفسير النماذج": "Model Interpretability",
+  "تطبيقات الذكاء الاصطناعي": "AI Applications",
+  "الاسم": "Name",
+  "الموقع": "Location",
+  "بني وليد، ليبيا": "Bani Walid, Libya",
+  "أعلى مؤهل": "Highest Qualification",
+  "ماجستير في الهندسة الإلكترونية والكمبيوتر": "Master's in Electronic and Computer Engineering",
+  "الدكتوراه": "PhD",
+  "التخصص": "Specialization",
+  "الهندسة الإلكترونية والكمبيوتر": "Electronic and Computer Engineering",
+  "التركيز": "Focus",
+  "نماذج الذكاء الاصطناعي ومعالجة اللغة الطبيعية": "AI Models & Natural Language Processing",
+  "اللغات": "Languages",
+  "العربية · الإنجليزية": "Arabic · English",
+  "البريد": "Email",
+  "بحث مميز": "Featured Research",
+  "أحدث أعمالي البحثية": "Latest Research Work",
+  "بالتعاون مع:": "With:",
+  "في أنظمة كشف الاحتيال، لا يكفي أن يكون النموذج دقيقًا؛ يجب أن تكون تفسيراته مستقرة وموثوقة. يدرس هذا العمل استقرار تفسيرات SHAP عبر بذور عشوائية متعددة، باستخدام نموذج XGBoost على بيانات IEEE-CIS Fraud Detection.": "In fraud detection systems, accuracy alone is not enough; a model's explanations must also be stable and trustworthy. This work studies the stability of SHAP explanations across multiple random seeds, using an XGBoost model on the IEEE-CIS Fraud Detection dataset.",
+  "من بين": "Out of",
+  "419 متغيرًا": "419 variables",
+  "، حدّدنا": ", we identified a",
+  "نواة مستقرة من 18 خاصية فقط": "stable core of just 18 features",
+  "ظلّت في صدارة الأهمية عبر خمس بذور مختلفة، وكانت ترتيبات SHAP المجمّعة شبه متطابقة بين التشغيلات — ما يعني أن تفسير النموذج لا يتغيّر بتغيّر البذرة.": "that consistently ranked among the most important across five different seeds, with aggregated SHAP rankings nearly identical between runs — meaning the model's explanation does not change when the seed changes.",
+  "والأهم عمليًا: نموذج النواة المصغّر حقق دقة متوسطة (Average Precision) قدرها": "Most importantly in practice: the compact core model achieved an average precision of",
+  "على بيانات اختبار محجوبة، مقابل": "on held-out test data, compared with",
+  "للنموذج الكامل — أي الاحتفاظ بمعظم القدرة التنبؤية بجزء صغير من الخصائص، مع تفسير أبسط وأكثر قابلية للتدقيق.": "for the full model — retaining most of the predictive power with a small fraction of the features, and a simpler, more auditable explanation.",
+  "متغيرًا في البيانات الأصلية": "variables in the original dataset",
+  "خاصية في النواة المستقرة": "features in the stable core",
+  "بذور عشوائية للتحقق من الاستقرار": "random seeds for stability checking",
+  "النموذج + تحليل SHAP": "model + SHAP analysis",
+  "الدقة المتوسطة على بيانات الاختبار (Average Precision)": "Average Precision on the Test Set",
+  "النموذج الكامل": "Full model",
+  "نموذج النواة (18)": "Core model (18 features)",
+  "بيانات IEEE-CIS Fraud Detection — تقييم على مجموعة اختبار محجوبة (held-out).": "IEEE-CIS Fraud Detection dataset — evaluated on a held-out test set.",
+  "الأبحاث والمنشورات": "Publications & Research",
+  "مع": "With",
+  "— استقرار تفسيرات SHAP ونواة خصائص مستقرة (18 من 419) في كشف احتيال المعاملات بنموذج XGBoost على بيانات IEEE-CIS.": "— stability of SHAP explanations and a stable feature core (18 of 419) for transaction fraud detection with XGBoost on IEEE-CIS data.",
+  "قراءة / تحميل البحث": "Read / Download Paper",
+  "عمل بحثي": "Research Work",
+  "تحليل مشاعر عملاء أمازون باستخدام بنية الشبكات العصبية المتكررة (RNN) لتصنيف آراء العملاء وفهم اتجاهاتهم.": "Analyzing Amazon customer sentiment using a recurrent neural network (RNN) architecture to classify customer opinions and understand their trends.",
+  "بحث": "Paper",
+  "جمع آراء العملاء من الويب بتقنيات Web Scraping وتحليل مشاعرها بأدوات معالجة اللغة الطبيعية (NLP).": "Collecting customer opinions from the web using web scraping techniques and analyzing their sentiment with natural language processing (NLP) tools.",
+  "الكل": "All",
+  "رؤية حاسوبية": "Computer Vision",
+  "تعلّم آلة": "Machine Learning",
+  "لغة ومشاعر": "Language & Sentiment",
+  "أمن واختبار": "Security & Testing",
+  "رؤية حاسوبية · طبية": "Computer Vision · Medical",
+  "الكشف عن الآفات الجلدية بنماذج YOLO": "Skin Lesion Detection with YOLO Models",
+  "كشف وتصنيف الآفات الجلدية في الصور الطبية باستخدام أجيال متعاقبة من نماذج YOLOv3 وYOLOv5 وYOLOv8 ومقارنة أدائها.": "Detecting and classifying skin lesions in medical images using successive generations of YOLO models — YOLOv3, YOLOv5, and YOLOv8 — and comparing their performance.",
+  "تعلّم آلة · مالية": "Machine Learning · Finance",
+  "نظام كشف الاحتيال بتعلّم الآلة": "Machine Learning Fraud Detection System",
+  "نظام لاكتشاف المعاملات الاحتيالية بنماذج تعلّم آلة، مع التركيز على قابلية التفسير واستقرار الخصائص المؤثرة.": "A system for detecting fraudulent transactions with machine learning models, with emphasis on interpretability and the stability of influential features.",
+  "تحليل بيانات · تجارة إلكترونية": "Data Analysis · E-Commerce",
+  "تحليلات التجارة الإلكترونية لأمازون": "Amazon E-Commerce Analytics",
+  "تحليل بيانات منتجات وعملاء أمازون بالتجميع (Clustering) وتحليل المشاعر والنمذجة التنبؤية لاستخراج أنماط الشراء والرضا.": "Analyzing Amazon product and customer data with clustering, sentiment analysis, and predictive modeling to uncover purchasing and satisfaction patterns.",
+  "تعلّم آلة · صحة": "Machine Learning · Health",
+  "التنبؤ بالسكتة الدماغية": "Stroke Prediction",
+  "نموذج تعلّم آلة للتنبؤ باحتمالية الإصابة بالسكتة الدماغية اعتمادًا على بيانات ومؤشرات صحية.": "A machine learning model for predicting stroke risk based on health data and indicators.",
+  "معالجة لغة · شبكات عصبية": "NLP · Neural Networks",
+  "تحليل مشاعر أمازون بالشبكات المتكررة": "Amazon Sentiment Analysis with Recurrent Networks",
+  "تصنيف مشاعر مراجعات عملاء أمازون باستخدام بنية الشبكات العصبية المتكررة RNN.": "Classifying the sentiment of Amazon customer reviews using a recurrent neural network (RNN) architecture.",
+  "أمن · اختبار": "Security · Testing",
+  "اختبار أمان رموز استرداد فيسبوك": "Facebook Recovery Codes Security Testing",
+  "اختبار أمان آلية رموز الاسترداد (Recovery Codes) في فيسبوك وتقييم متانتها، منفّذ بلغة Java.": "Security testing of Facebook's recovery codes mechanism and assessing its robustness, implemented in Java.",
+  "المهارات والدورات": "Skills & Courses",
+  "المهارات التقنية": "Technical Skills",
+  "البرمجة والذكاء الاصطناعي": "Programming & AI",
+  "تعلّم الآلة": "Machine Learning",
+  "تحليل البيانات": "Data Analysis",
+  "الأسس النظرية": "Theoretical Foundations",
+  "الخوارزميات وهياكل البيانات": "Algorithms & Data Structures",
+  "المنطق الرياضي": "Mathematical Logic",
+  "الأنظمة والتشغيل": "Systems & Operations",
+  "تطوير الأنظمة وإدارتها": "System Development & Administration",
+  "استكشاف الأخطاء وتصحيحها": "Troubleshooting & Debugging",
+  "المنصات والأدوات": "Platforms & Tools",
+  "العربية": "Arabic",
+  "الإنجليزية": "English",
+  "دورات متخصصة": "Specialized Courses",
+  "الذكاء الاصطناعي باستخدام بايثون": "Artificial Intelligence with Python",
+  "البرمجة بلغة جافا": "Programming with Java",
+  "التفكير الرياضي في علوم الحاسوب": "Mathematical Thinking in Computer Science",
+  "علوم الحاسوب": "Computer Science",
+  "أنظمة التشغيل": "Operating Systems",
+  "كلية التقنية الإلكترونية — بني وليد": "College of Electronic Technology — Bani Walid",
+  "بكالوريوس علوم الحاسوب": "Bachelor of Computer Science",
+  "جامعة بني وليد": "Bani Walid University",
+  "لنبنِ شيئًا ذا قيمة معًا": "Let's Build Something Valuable Together",
+  "أرحّب بالتعاون البحثي، ومشاريع نماذج الذكاء الاصطناعي ومعالجة اللغة الطبيعية والتعلم الآلي والتعلم العميق، وتطوير الأنظمة. أسرع طريقة للوصول إليّ هي البريد الإلكتروني.": "I welcome research collaboration, projects in AI models, natural language processing, machine learning and deep learning, and systems development. The fastest way to reach me is by email.",
+  "نسخ البريد": "Copy Email",
+  "الملفات الأكاديمية والمهنية": "Academic & Professional Profiles",
+  "المنشورات والاستشهادات": "Publications & Citations",
+  "الأوراق والشبكة البحثية": "Papers & Research Network",
+  "الأوراق البحثية": "Research Papers",
+  "المعرّف البحثي": "Researcher ID",
+  "الملف المهني": "Professional Profile",
+  "عبدالحميد محمود الدعيكي — بني وليد، ليبيا": "Abdulhamid Mahmoud Aldaeiki — Bani Walid, Libya"
+};
+var i18nNodes = [];
+(function collectI18n(){
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(n){
+      if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      var p = n.parentNode;
+      if (p && (p.tagName === 'SCRIPT' || p.tagName === 'STYLE')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+  var n;
+  while ((n = walker.nextNode())) {
+    var key = n.nodeValue.trim().replace(/\s+/g, ' ');
+    if (Object.prototype.hasOwnProperty.call(I18N, key)) {
+      i18nNodes.push({node: n, ar: n.nodeValue, en: I18N[key]});
+    }
+  }
+})();
+var PAGE_META = {
+  ar: {title: 'عبدالحميد الدعيكي — السيرة الذاتية والأبحاث',
+       desc: 'عبدالحميد محمود الدعيكي — طالب دكتوراه في الذكاء الاصطناعي، يركّز على نماذج الذكاء الاصطناعي ومعالجة اللغة الطبيعية والتعلم الآلي والتعلم العميق. السيرة الذاتية والأبحاث والمشاريع.',
+       alt: 'صورة عبدالحميد محمود الدعيكي',
+       nav: 'التنقل الرئيسي', filters: 'تصفية المشاريع',
+       interests: 'محاور التركيز البحثي والمهني', facts: 'بيانات أساسية'},
+  en: {title: 'Abdulhamid Aldaeiki — CV & Research',
+       desc: 'Abdulhamid Mahmoud Aldaeiki — PhD student in Artificial Intelligence, focused on AI models, natural language processing, machine learning, and deep learning. CV, research, and projects.',
+       alt: 'Photo of Abdulhamid Mahmoud Aldaeiki',
+       nav: 'Main navigation', filters: 'Filter projects',
+       interests: 'Research and professional focus areas', facts: 'Key facts'}
+};
+function setLang(lang){
+  currentLang = lang;
+  i18nNodes.forEach(function(t){
+    if (lang === 'en') {
+      var lead = t.ar.match(/^\s*/)[0], trail = t.ar.match(/\s*$/)[0];
+      t.node.nodeValue = lead + t.en + trail;
+    } else {
+      t.node.nodeValue = t.ar;
+    }
+  });
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'en') ? 'ltr' : 'rtl';
+  document.title = PAGE_META[lang].title;
+  document.querySelector('meta[name="description"]').setAttribute('content', PAGE_META[lang].desc);
+  var img = document.querySelector('.portrait img');
+  if (img) img.alt = PAGE_META[lang].alt;
+  var nav = document.querySelector('nav');
+  if (nav) nav.setAttribute('aria-label', PAGE_META[lang].nav);
+  var flt = document.querySelector('.filters');
+  if (flt) flt.setAttribute('aria-label', PAGE_META[lang].filters);
+  var ints = document.querySelector('.interests');
+  if (ints) ints.setAttribute('aria-label', PAGE_META[lang].interests);
+  var facts = document.querySelector('.fact-card');
+  if (facts) facts.setAttribute('aria-label', PAGE_META[lang].facts);
+  document.getElementById('langAr').setAttribute('aria-pressed', lang === 'ar' ? 'true' : 'false');
+  document.getElementById('langEn').setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+  var note = document.getElementById('copyNote');
+  if (note) note.textContent = '';
+}
+document.getElementById('langAr').addEventListener('click', function(){ setLang('ar'); });
+document.getElementById('langEn').addEventListener('click', function(){ setLang('en'); });
+setLang('en'); // English is the default language on page load
+
+// Project filtering
+var filterBtns = document.querySelectorAll('.filters button');
+var projects = document.querySelectorAll('#projectGrid .project');
+filterBtns.forEach(function(btn){
+  btn.addEventListener('click', function(){
+    filterBtns.forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    btn.setAttribute('aria-pressed','true');
+    var f = btn.getAttribute('data-filter');
+    projects.forEach(function(p){
+      var cats = (p.getAttribute('data-cat') || '').split(' ');
+      p.hidden = !(f === 'all' || cats.indexOf(f) !== -1);
+    });
+  });
+});
+
+// Copy email with in-page feedback
+var copyBtn = document.getElementById('copyEmail');
+var copyNote = document.getElementById('copyNote');
+copyBtn.addEventListener('click', function(){
+  var email = 'hamidaldaeiki@gmail.com';
+  function done(){ copyNote.textContent = (currentLang === 'en' ? 'Email copied: ' : 'تم نسخ البريد الإلكتروني: ') + email; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(email).then(done, function(){ copyNote.textContent = email; });
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = email; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch(e){ copyNote.textContent = email; }
+    document.body.removeChild(ta);
+  }
+});
+
+// Reveal on scroll + animate chart bars + active nav
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function showAll(){
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  document.querySelectorAll('.bar-fill').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
+}
+if (reduced || !('IntersectionObserver' in window)) { showAll(); }
+else {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.bar-fill').forEach(function(b){ b.style.width = b.getAttribute('data-w') + '%'; });
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  var navMap = {};
+  document.querySelectorAll('#navLinks a').forEach(function(a){ navMap[a.getAttribute('href').slice(1)] = a; });
+  var so = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting && navMap[e.target.id]) {
+        document.querySelectorAll('#navLinks a').forEach(function(a){ a.classList.remove('active'); });
+        navMap[e.target.id].classList.add('active');
+      }
+    });
+  }, {rootMargin: '-40% 0px -55% 0px'});
+  ['about','research','publications','projects','skills','education','contact'].forEach(function(id){
+    var el = document.getElementById(id); if (el) so.observe(el);
+  });
+}
+</script>
+</body>
+</html>
